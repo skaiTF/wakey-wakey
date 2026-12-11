@@ -15,6 +15,7 @@ type Config struct {
 	OwnerID string
 	WOLMac       string
 	WOLBroadcast string
+	StatusAddr string
 }
 
 func loadConfig() (Config, error) {
@@ -28,6 +29,7 @@ func loadConfig() (Config, error) {
 		OwnerID:      os.Getenv("DISCORD_OWNER_ID"),
 		WOLMac:       os.Getenv("WOL_MAC"),
 		WOLBroadcast: os.Getenv("WOL_BROADCAST"),
+		StatusAddr: os.Getenv("STATUS_ADDR"),
 	}
 	if cfg.Token == "" || cfg.GuildID == "" || cfg.OwnerID == "" || cfg.WOLMac == "" || cfg.WOLBroadcast == "" {
 		return Config{}, errors.New("DISCORD_TOKEN, DISCORD_GUILD_ID, DISCORD_OWNER_ID, WOL_MAC and WOL_BROADCAST must all be set")

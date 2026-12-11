@@ -2,8 +2,10 @@ package main
 
 import (
 	"log/slog"
+	"time"
 
 	"github.com/bwmarrin/discordgo"
+	"github.com/skaiTF/wakey-wakey/internal/status"
 	"github.com/skaiTF/wakey-wakey/internal/wol"
 )
 
@@ -104,5 +106,14 @@ func (b *Bot) handleWake(s *discordgo.Session, i *discordgo.InteractionCreate) {
 }
 
 func (b *Bot) handleStatus(s *discordgo.Session, i *discordgo.InteractionCreate) {
-	reply(s, i, "TODO: check the host") 
+	if err := deferReply(s, i); err != nil {
+		slog.Error("deferring status reply", "err", err)
+		return
+	}
+	if err := status.CheckStatus(b.cfg.StatusAddr, 2*time.Second); err != nil {
+		slog.Error("status failed", "err", err)
+		editReply(s, i, "🔴 Proxmox is down: "+err.Error())
+		return
+	}
+	editReply(s, i, "🟢 Proxmox is up")
 }
